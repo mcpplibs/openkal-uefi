@@ -79,7 +79,7 @@ bool put(kal_dir d, const char* name, const char* text) {
     const kal_uintptr how = (kal::fs::open::write | kal::fs::open::create | kal::fs::open::truncate).bits;
     if (kal_fs_open(d, name, length(name), how, &f) != kal_ok) return false;
     const bool ok = kal_stream_write(kal_fs_stream(f), text, length(text)) == static_cast<kal_intptr>(length(text));
-    kal_fs_close_file(f);
+    kal::fs::close(f);
     return ok;
 }
 
@@ -93,7 +93,7 @@ bool holds(kal_dir d, const char* name, const char* text) {
         if (r <= 0) break;
         got += static_cast<kal_uintptr>(r);
     }
-    kal_fs_close_file(f);
+    kal::fs::close(f);
     return same(buf, got, text);
 }
 
@@ -107,7 +107,7 @@ void read_the_volume(kal_dir root, const char* own_image, const char* listed, in
     const bool opened = kal_fs_open(root, own_image, length(own_image), kal::fs::open::read.bits, &f) == kal_ok;
     if (opened) {
         kal_stream_read(kal_fs_stream(f), mz, 2);
-        kal_fs_close_file(f);
+        kal::fs::close(f);
     }
     check(opened && mz[0] == 'M' && mz[1] == 'Z', "the program's own image is read from its volume");
     kal_node_info i{};
@@ -143,7 +143,7 @@ void write_the_volume(kal_dir root) {
     check(kal_fs_file_info(f, kal::fs::field::size, &i) == kal_ok && (i.present & kal::fs::field::size) && i.size == 22,
           "an open file's size");
     check(kal_fs_truncate(f, 7) == kal_ok, "a file is shortened");
-    kal_fs_close_file(f);
+    kal::fs::close(f);
     check(holds(d, "note.txt", "written"), "and holds what was left");
 
     const kal_uintptr excl = (kal::fs::open::write | kal::fs::open::create | kal::fs::open::exclusive).bits;
@@ -178,7 +178,7 @@ void write_the_volume(kal_dir root) {
     check(kal_fs_link_create(d, "l", 1, "kept.txt", 8, 0) == kal_err_not_supported &&
               !kal::fs::has(root, kal::fs::links),
           "links are not claimed, and not made");
-    kal_fs_close_dir(d);
+    kal::fs::close(d);
     check(kal_fs_list_begin(d, &pos) == kal_err_invalid, "a closed directory is refused");
 }
 }  // namespace

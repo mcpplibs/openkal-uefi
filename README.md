@@ -20,6 +20,15 @@ mcpp build --target x86_64-uefi      # hello.efi: PE32+, subsystem EFI applicati
 mcpp run   --target x86_64-uefi      # booted by dirun under QEMU with xim's OVMF
 ```
 
+
+## What 0.14.0 changes (openkal 0.27)
+
+openkal 0.27 converges the surface (its `docs/model.md` is the model, `docs/migration/0.27.md` the
+names), and this implementation follows it; nothing behaves differently. `src/general.cpp` holds the
+general operations: `kal_close` and `kal_stream_of` dispatch on a handle's kind, `kal_props` on an
+interface's position, to the unit that implements each. What 0.26.3 added to `openkal.process` and this
+implementation does not claim --- the terminal's foreground --- is refused with `kal_err_not_supported`.
+
 ## Two arrangements
 
 | | entry | initialisers | `main` |

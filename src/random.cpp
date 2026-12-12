@@ -9,12 +9,13 @@
 // kal_err_not_supported and no byte filled: not kal_err_again, which states a source that will
 // fill later, and not bytes from a clock, which are predictable to an adversary (random.h).
 //
-// No position of kal_random_props is claimed. The firmware's source answers at once or reports
+// No position of okuefi_random_props is claimed. The firmware's source answers at once or reports
 // that it is not ready (kal_err_again), so it does not block; whether it is a device of the
 // processor or of a board is not stated by the protocol, so HARDWARE is not claimed.
 #include <openkal/random.h>
 
 #include "uefi.h"
+#include "general.h"
 #include "state.h"
 
 namespace {
@@ -53,6 +54,6 @@ int kal_random_fill(void* out, kal_uintptr len) {
     return kal_ok;
 }
 
-kal_uintptr kal_random_props(void) { return 0; }
+kal_uintptr okuefi_random_props(void) { return 0; }
 
 }  // extern "C"

@@ -28,6 +28,7 @@
 #include <openkal/time.h>
 
 #include "state.h"
+#include "general.h"
 #include "text.h"
 #include "uefi.h"
 
@@ -220,7 +221,7 @@ bool inherited(const kal_spawn_streams* s) {
 
 extern "C" {
 
-kal_uintptr kal_process_props(void) {
+kal_uintptr okuefi_process_props(void) {
     return KAL_PROCESS_PROP_RUNS_TO_END | KAL_PROCESS_PROP_EXIT_STATUS | KAL_PROCESS_PROP_ONE_STRING
          | KAL_PROCESS_PROP_BOUND_LIFETIME;
 }
@@ -338,10 +339,10 @@ int kal_process_wait(kal_process p, int* status, int* terminated) {
 // Nothing runs to be ended: a started program has ended before its handle exists.
 int kal_process_terminate(kal_process p) { return row(p) ? kal_err_not_supported : kal_err_invalid; }
 
-void kal_process_close(kal_process p) { if (started* r = row(p)) r->used = false; }
+void okuefi_process_close(kal_process p) { if (started* r = row(p)) r->used = false; }
 
-int kal_process_channel(kal_stream*, kal_stream*) { return kal_err_not_supported; }
-void kal_process_channel_close(kal_stream) {}
+int kal_process_pipe(kal_stream*, kal_stream*) { return kal_err_not_supported; }
+void okuefi_pipe_close(kal_stream) {}
 
 // No request to end reaches a program here (STOP_REQUESTED is not claimed): no word, and no request
 // whose manner could be reproduced.
@@ -386,7 +387,7 @@ int kal_process_info(kal_process p, kal_u32 wanted, kal_program_info* out) {
 // No unit: KAL_PROCESS_PROP_JOB and its successors are not claimed (clause 6.2).
 int kal_process_job_enter(kal_job*) { return kal_err_not_supported; }
 int kal_process_job_terminate(kal_job) { return kal_err_not_supported; }
-void kal_process_job_close(kal_job) {}
+void okuefi_job_close(kal_job) {}
 int kal_process_job_create(kal_job*, char*, kal_uintptr, kal_uintptr*) { return kal_err_not_supported; }
 int kal_process_job_open(const char*, kal_uintptr, kal_job*) { return kal_err_not_supported; }
 int kal_process_job_observe(kal_job, const char*, kal_uintptr, kal_u32*) { return kal_err_not_supported; }

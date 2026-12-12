@@ -15,6 +15,7 @@
 #include <openkal/types.h>
 
 #include "uefi.h"
+#include "general.h"
 #include "state.h"
 
 namespace {
@@ -108,6 +109,6 @@ void kal_exec_free(void* p, kal_uintptr size) {
 }
 
 // Placement at a chosen address is offered (AllocateAddress); publishing again is not.
-kal_uintptr kal_exec_props(void) { return KAL_EXEC_PROP_AVAILABLE | KAL_EXEC_PROP_PLACE; }
+kal_uintptr okuefi_exec_props(void) { return KAL_EXEC_PROP_AVAILABLE | KAL_EXEC_PROP_PLACE; }
 
 }  // extern "C"

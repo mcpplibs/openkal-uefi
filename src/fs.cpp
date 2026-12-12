@@ -27,6 +27,7 @@
 #include <openkal/stream.h>
 
 #include "uefi.h"
+#include "general.h"
 #include "state.h"
 #include "text.h"
 
@@ -519,7 +520,7 @@ int kal_fs_open(kal_dir base, const char* name, kal_uintptr len, kal_uintptr fla
 kal_uintptr kal_fs_max_name(void) { return kMaxName; }
 
 // Closing a directory releases the listings it produced (fs.h).
-void kal_fs_close_dir(kal_dir d) {
+void okuefi_fs_close_dir(kal_dir d) {
     node* n = take(d.h, kDir);
     if (!n) return;
     for (unsigned i = 0; i < kSlots; ++i) {
@@ -531,14 +532,14 @@ void kal_fs_close_dir(kal_dir d) {
     if (d.h == g_root) g_root = 0;
 }
 
-void kal_fs_close_file(kal_file file) {
+void okuefi_fs_close_file(kal_file file) {
     node* n = take(file.h, kFile);
     if (!n) return;
     n->f->close(n->f);
     retire(*n);
 }
 
-kal_stream kal_fs_stream(kal_file file) {
+kal_stream okuefi_fs_stream(kal_file file) {
     return take(file.h, kFile) ? kal_stream{file.h} : kal_stream{~kal_uintptr{0}};
 }
 

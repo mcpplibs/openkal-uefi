@@ -8,6 +8,7 @@
 #include <openkal/time.h>
 
 #include "state.h"
+#include "general.h"
 
 namespace {
 
@@ -116,6 +117,6 @@ void kal_time_sleep(kal_duration ns) {
     }
 }
 
-kal_uintptr kal_time_props(void) { return KAL_TIME_PROP_WALL_AVAILABLE | KAL_TIME_PROP_SLEEP_PRECISE; }
+kal_uintptr okuefi_time_props(void) { return KAL_TIME_PROP_WALL_AVAILABLE | KAL_TIME_PROP_SLEEP_PRECISE; }
 
 }  // extern "C"
